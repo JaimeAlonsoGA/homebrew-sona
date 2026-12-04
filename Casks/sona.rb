@@ -13,19 +13,27 @@ cask "sona" do
     regex(/Current version:\s*v?(\d+(?:\.\d+)+)/i)
   end
 
-  depends_on macos: ">= :mojave"
+  depends_on :macos
 
   app "Sona.app"
-  artifact "Sona.vst3", target: "#{Dir.home}/Library/Audio/Plug-Ins/VST3/Sona.vst3"
-  artifact "Sona.component", target: "#{Dir.home}/Library/Audio/Plug-Ins/Components/Sona.component"
+  artifact "Sona.vst3", target: "~/Library/Audio/Plug-Ins/VST3/Sona.vst3"
+  artifact "Sona.component", target: "~/Library/Audio/Plug-Ins/Components/Sona.component"
 
   # Sona is signed ad hoc, not notarized: clear the download quarantine so the DAW can load it.
-  postflight do
-    ["#{appdir}/Sona.app",
-     "#{Dir.home}/Library/Audio/Plug-Ins/VST3/Sona.vst3",
-     "#{Dir.home}/Library/Audio/Plug-Ins/Components/Sona.component"].each do |path|
-      system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", path], must_succeed: false
-    end
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:           ["-dr", "com.apple.quarantine", "{{appdir}}/Sona.app"],
+        must_succeed:   false,
+        writable_paths: ["{{appdir}}/Sona.app"]
+    run "/usr/bin/xattr",
+        args:           ["-dr", "com.apple.quarantine", "/Users/{{user}}/Library/Audio/Plug-Ins/VST3/Sona.vst3"],
+        must_succeed:   false,
+        writable_paths: ["/Users/{{user}}/Library/Audio/Plug-Ins/VST3"]
+    run "/usr/bin/xattr",
+        args:           ["-dr", "com.apple.quarantine",
+                         "/Users/{{user}}/Library/Audio/Plug-Ins/Components/Sona.component"],
+        must_succeed:   false,
+        writable_paths: ["/Users/{{user}}/Library/Audio/Plug-Ins/Components"]
   end
 
   zap trash: [
