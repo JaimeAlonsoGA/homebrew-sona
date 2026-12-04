@@ -1,0 +1,30 @@
+{
+    "version": "3.4.0",
+    "description": "AI audio plugin: music, sound effects, voice and audio editing in your DAW (VST3 + desktop app).",
+    "homepage": "https://sona.audio/",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://sona.audio/terms"
+    },
+    "url": "https://cvkdicxdwigmxqhfvfvs.supabase.co/storage/v1/object/public/releases/v3.4.0/Sona-Windows.zip",
+    "hash": "7b9853b7641d10c7925f7a06cf0be31117a5d90424181be46a749ef4fd66d142",
+    "bin": "Sona.exe",
+    "shortcuts": [
+        [
+            "Sona.exe",
+            "Sona"
+        ]
+    ],
+    "notes": [
+        "The desktop app is installed. For the VST3 plugin, copy the folder:",
+        "  $dir\\Sona.vst3  to  C:\\Program Files\\Common Files\\VST3\\",
+        "then rescan plug-ins in your DAW."
+    ],
+    "checkver": {
+        "url": "https://sona.audio/llms.txt",
+        "regex": "Current version:\\s*v?([\\d.]+)"
+    },
+    "autoupdate": {
+        "url": "https://cvkdicxdwigmxqhfvfvs.supabase.co/storage/v1/object/public/releases/v$version/Sona-Windows.zip"
+    }
+}
